@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gizlilik Politikası — Photo Recovery</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a3cff;
+    --blue-soft: #eef0ff;
+    --dark: #0d1117;
+    --mid: #3a3f4b;
+    --muted: #7a8394;
+    --border: #e4e7ef;
+    --white: #ffffff;
+    --green: #00c97a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f8fc;
+    color: var(--dark);
+    line-height: 1.75;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--dark);
+    padding: 80px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,60,255,0.25) 0%, transparent 70%);
+    top: -200px; left: 50%; transform: translateX(-50%);
+  }
+  .hero-icon {
+    width: 72px; height: 72px;
+    background: var(--blue);
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero-icon svg { width: 38px; height: 38px; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero p {
+    color: #9aa5be;
+    font-size: 1rem;
+    font-weight: 300;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(0,201,122,0.15);
+    color: var(--green);
+    border: 1px solid rgba(0,201,122,0.3);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 4px 14px;
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 40px auto;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .toc-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .toc ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 32px;
+  }
+  .toc ol li a {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .toc ol li a:hover { text-decoration: underline; }
+  .toc ol li a::before {
+    content: attr(data-n);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-radius: 50%;
+    font-size: 0.68rem;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  /* Sections */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 20px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.45rem;
+    color: var(--dark);
+    line-height: 1.25;
+    font-weight: 400;
+  }
+  .section p {
+    color: var(--mid);
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Cards inside section */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .card {
+    background: var(--blue-soft);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .card h4 {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* List */
+  ul.clean {
+    list-style: none;
+    margin-top: 16px;
+  }
+  ul.clean li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: var(--mid);
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Highlight box */
+  .highlight {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2540 100%);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .highlight-icon {
+    width: 40px; height: 40px;
+    background: rgba(26,60,255,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .highlight p {
+    color: #c5cfe0 !important;
+    font-size: 0.88rem !important;
+    margin: 0 !important;
+  }
+  .highlight strong { color: #fff; }
+
+  /* Third party table */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  thead { background: #f0f2f8; }
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+    color: var(--mid);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  td {
+    padding: 12px 16px;
+    color: var(--mid);
+    border-top: 1px solid var(--border);
+  }
+  td:first-child { color: var(--dark); font-weight: 500; }
+  td a { color: var(--blue); text-decoration: none; font-size: 0.82rem; }
+  td a:hover { text-decoration: underline; }
+  tr:hover td { background: #fafbff; }
+
+  /* Contact */
+  .contact-box {
+    background: var(--dark);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 60px;
+  }
+  .contact-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .contact-box p {
+    color: #8a9ab8;
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+  .contact-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  .contact-btn:hover { opacity: 0.85; }
+
+  /* Lang switcher */
+  .lang-bar {
+    background: var(--dark);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.08);
+    color: #9aa5be;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .lang-btn:hover, .lang-btn.active {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  /* Updated date */
+  .updated {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    padding: 24px 0 8px;
+  }
+
+  @media (max-width: 600px) {
+    .section { padding: 24px 20px; }
+    .cards { grid-template-columns: 1fr; }
+    .toc ol { grid-template-columns: 1fr; }
+    .hero { padding: 60px 20px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Dil çubuğu -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('tr')">TR</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('de')">DE</button>
+  <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  <button class="lang-btn" onclick="setLang('ru')">RU</button>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-icon">
+    <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="9" width="26" height="20" rx="3" stroke="white" stroke-width="2.2"/>
+      <circle cx="14" cy="17" r="3" stroke="white" stroke-width="2"/>
+      <path d="M6 22l6-5 5 5 5-6 10 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 31 a7 7 0 1 1 7 0" stroke="#4CAF50" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23 28l3 3 3-3" stroke="#4CAF50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="badge" data-tr="Son güncelleme: Nisan 2025" data-en="Last updated: April 2025" data-de="Letzte Aktualisierung: April 2025" data-fr="Dernière mise à jour: Avril 2025" data-ru="Последнее обновление: Апрель 2025">Son güncelleme: Nisan 2025</div>
+  <h1 data-tr="Gizlilik Politikası" data-en="Privacy Policy" data-de="Datenschutzrichtlinie" data-fr="Politique de Confidentialité" data-ru="Политика Конфиденциальности">Gizlilik Politikası</h1>
+  <p data-tr="Photo Recovery uygulamasının gizlilik taahhütleri" data-en="Photo Recovery app privacy commitments" data-de="Datenschutzverpflichtungen der Photo Recovery App" data-fr="Engagements de confidentialité de l'application Photo Recovery" data-ru="Обязательства приложения Photo Recovery по конфиденциальности">Photo Recovery uygulamasının gizlilik taahhütleri</p>
+</div>
+
+<div class="container">
+
+  <!-- Güncelleme tarihi -->
+  <p class="updated" data-tr="Bu politika 01 Nisan 2025 tarihinde güncellenmiştir." data-en="This policy was last updated on April 1, 2025." data-de="Diese Richtlinie wurde zuletzt am 1. April 2025 aktualisiert." data-fr="Cette politique a été mise à jour le 1er avril 2025." data-ru="Эта политика последний раз обновлялась 1 апреля 2025 года.">Bu politika 01 Nisan 2025 tarihinde güncellenmiştir.</p>
+
+  <!-- İçindekiler -->
+  <div class="toc">
+    <div class="toc-label" data-tr="İçindekiler" data-en="Contents" data-de="Inhalt" data-fr="Sommaire" data-ru="Содержание">İçindekiler</div>
+    <ol>
+      <li><a href="#s1" data-n="1" data-tr="Toplanan Veriler" data-en="Data We Collect" data-de="Gesammelte Daten" data-fr="Données Collectées" data-ru="Собираемые данные">Toplanan Veriler</a></li>
+      <li><a href="#s2" data-n="2" data-tr="Verilerin Kullanımı" data-en="How We Use Data" data-de="Datenverwendung" data-fr="Utilisation des données" data-ru="Использование данных">Verilerin Kullanımı</a></li>
+      <li><a href="#s3" data-n="3" data-tr="Depolama ve Güvenlik" data-en="Storage & Security" data-de="Speicherung & Sicherheit" data-fr="Stockage & Sécurité" data-ru="Хранение и безопасность">Depolama ve Güvenlik</a></li>
+      <li><a href="#s4" data-n="4" data-tr="Üçüncü Taraf Hizmetler" data-en="Third-Party Services" data-de="Drittanbieterdienste" data-fr="Services Tiers" data-ru="Сторонние сервисы">Üçüncü Taraf Hizmetler</a></li>
+      <li><a href="#s5" data-n="5" data-tr="GDPR & CCPA Hakları" data-en="GDPR & CCPA Rights" data-de="DSGVO & CCPA" data-fr="RGPD & CCPA" data-ru="GDPR и CCPA">GDPR & CCPA Hakları</a></li>
+      <li><a href="#s6" data-n="6" data-tr="Abonelik & Ödeme" data-en="Subscription & Payment" data-de="Abonnement & Zahlung" data-fr="Abonnement & Paiement" data-ru="Подписка и оплата">Abonelik & Ödeme</a></li>
+      <li><a href="#s7" data-n="7" data-tr="Çocukların Gizliliği" data-en="Children's Privacy" data-de="Datenschutz für Kinder" data-fr="Vie privée des enfants" data-ru="Конфиденциальность детей">Çocukların Gizliliği</a></li>
+      <li><a href="#s8" data-n="8" data-tr="İletişim" data-en="Contact" data-de="Kontakt" data-fr="Contact" data-ru="Контакт">İletişim</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2 data-tr="Topladığımız Veriler" data-en="Data We Collect" data-de="Gesammelte Daten" data-fr="Données que nous collectons" data-ru="Данные, которые мы собираем">Topladığımız Veriler</h2>
+    </div>
+    <p data-tr="Photo Recovery, temel işlevlerini yerine getirmek için yalnızca gerekli verilere erişir." data-en="Photo Recovery only accesses data strictly necessary to perform its core functions." data-de="Photo Recovery greift nur auf Daten zu, die für seine Kernfunktionen unbedingt erforderlich sind." data-fr="Photo Recovery n'accède qu'aux données strictement nécessaires à ses fonctions principales." data-ru="Photo Recovery обращается только к данным, строго необходимым для выполнения основных функций.">Photo Recovery, temel işlevlerini yerine getirmek için yalnızca gerekli verilere erişir.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">📁</span>
+        <h4 data-tr="Depolama Erişimi" data-en="Storage Access" data-de="Speicherzugriff" data-fr="Accès au stockage" data-ru="Доступ к хранилищу">Depolama Erişimi</h4>
+        <p data-tr="Silinen dosyaları taramak için. Dosyalarınız cihazınızdan ayrılmaz." data-en="To scan for deleted files. Your files never leave your device." data-de="Zum Scannen nach gelöschten Dateien. Ihre Dateien verlassen das Gerät nicht." data-fr="Pour analyser les fichiers supprimés. Vos fichiers ne quittent pas votre appareil." data-ru="Для поиска удалённых файлов. Ваши файлы не покидают устройство.">Silinen dosyaları taramak için. Dosyalarınız cihazınızdan ayrılmaz.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">👥</span>
+        <h4 data-tr="Rehber Erişimi" data-en="Contacts Access" data-de="Kontaktzugriff" data-fr="Accès aux contacts" data-ru="Доступ к контактам">Rehber Erişimi</h4>
+        <p data-tr="Yalnızca kişi birleştirme özelliği kullanıldığında, isteğe bağlı." data-en="Only when using the contact merge feature, optional." data-de="Nur bei Verwendung der Kontaktzusammenführung, optional." data-fr="Uniquement lors de l'utilisation de la fusion de contacts, optionnel." data-ru="Только при использовании функции объединения контактов, необязательно.">Yalnızca kişi birleştirme özelliği kullanıldığında, isteğe bağlı.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📊</span>
+        <h4 data-tr="Anonim Kullanım" data-en="Anonymous Usage" data-de="Anonyme Nutzung" data-fr="Utilisation anonyme" data-ru="Анонимное использование">Anonim Kullanım</h4>
+        <p data-tr="Reklam kişiselleştirme için anonim reklam kimlikleri (AdMob, Unity Ads)." data-en="Anonymous ad identifiers for ad personalisation (AdMob, Unity Ads)." data-de="Anonyme Werbe-IDs für Anzeigenpersonalisierung (AdMob, Unity Ads)." data-fr="Identifiants publicitaires anonymes (AdMob, Unity Ads)." data-ru="Анонимные рекламные идентификаторы (AdMob, Unity Ads).">Reklam kişiselleştirme için anonim reklam kimlikleri.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💳</span>
+        <h4 data-tr="Abonelik Verisi" data-en="Subscription Data" data-de="Abonnementdaten" data-fr="Données d'abonnement" data-ru="Данные подписки">Abonelik Verisi</h4>
+        <p data-tr="Satın alma geçmişi Google Play tarafından yönetilir, biz görmeyiz." data-en="Purchase history is managed by Google Play, not us." data-de="Kaufhistorie wird von Google Play verwaltet, nicht von uns." data-fr="Historique d'achat géré par Google Play, pas par nous." data-ru="История покупок управляется Google Play, не нами.">Satın alma geçmişi Google Play tarafından yönetilir, biz görmeyiz.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2 data-tr="Verilerinizi Nasıl Kullanıyoruz" data-en="How We Use Your Data" data-de="Wie wir Ihre Daten verwenden" data-fr="Comment nous utilisons vos données" data-ru="Как мы используем ваши данные">Verilerinizi Nasıl Kullanıyoruz</h2>
+    </div>
+    <ul class="clean">
+      <li data-tr="Silinen dosyaları tespit edip önizlemenizi sağlamak" data-en="To detect deleted files and enable you to preview them" data-de="Um gelöschte Dateien zu erkennen und eine Vorschau zu ermöglichen" data-fr="Pour détecter les fichiers supprimés et vous permettre de les prévisualiser" data-ru="Для обнаружения удалённых файлов и их предварительного просмотра">Silinen dosyaları tespit edip önizlemenizi sağlamak</li>
+      <li data-tr="Akıllı Temizlik özelliği için benzer/yinelenen medyayı analiz etmek" data-en="To analyse similar/duplicate media for the Smart Clean feature" data-de="Zur Analyse ähnlicher/doppelter Medien für die Smart-Clean-Funktion" data-fr="Pour analyser les médias similaires/dupliqués pour la fonction Smart Clean" data-ru="Для анализа похожих/дублированных медиафайлов для Smart Clean">Akıllı Temizlik özelliği için benzer/yinelenen medyayı analiz etmek</li>
+      <li data-tr="Rehberdeki yinelenen kişileri tespit etmek (izin verilirse)" data-en="To detect duplicate contacts in your phonebook (if permitted)" data-de="Um doppelte Kontakte im Telefonbuch zu erkennen (wenn genehmigt)" data-fr="Pour détecter les doublons dans vos contacts (si autorisé)" data-ru="Для обнаружения дублированных контактов (при наличии разрешения)">Rehberdeki yinelenen kişileri tespit etmek (izin verilirse)</li>
+      <li data-tr="İlgili reklamlar sunmak (GDPR onayına tabi)" data-en="To serve relevant ads (subject to GDPR consent)" data-de="Um relevante Werbung zu schalten (vorbehaltlich DSGVO-Einwilligung)" data-fr="Pour diffuser des annonces pertinentes (sous réserve du consentement RGPD)" data-ru="Для показа релевантной рекламы (с учётом согласия GDPR)">İlgili reklamlar sunmak (GDPR onayına tabi)</li>
+      <li data-tr="Uygulama performansını iyileştirmek (anonim analitik)" data-en="To improve app performance (anonymous analytics)" data-de="Um die App-Leistung zu verbessern (anonyme Analysen)" data-fr="Pour améliorer les performances de l'application (analytique anonyme)" data-ru="Для улучшения производительности приложения (анонимная аналитика)">Uygulama performansını iyileştirmek (anonim analitik)</li>
+    </ul>
+
+    <div class="highlight">
+      <div class="highlight-icon">🔒</div>
+      <p data-tr="<strong>Taahhüdümüz:</strong> Kişisel verilerinizi üçüncü taraflara satmaz, paylaşmaz veya kiralamamayız. Reklam ortakları yalnızca anonim veriler alır." data-en="<strong>Our commitment:</strong> We never sell, share, or rent your personal data to third parties. Ad partners only receive anonymous data." data-de="<strong>Unser Versprechen:</strong> Wir verkaufen, teilen oder vermieten Ihre persönlichen Daten niemals an Dritte." data-fr="<strong>Notre engagement:</strong> Nous ne vendons, partageons ou louons jamais vos données personnelles à des tiers." data-ru="<strong>Наше обязательство:</strong> Мы никогда не продаём, не передаём и не сдаём в аренду ваши личные данные третьим лицам."><strong>Taahhüdümüz:</strong> Kişisel verilerinizi üçüncü taraflara satmaz, paylaşmaz veya kiralamamayız. Reklam ortakları yalnızca anonim veriler alır.</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2 data-tr="Depolama ve Güvenlik" data-en="Storage & Security" data-de="Speicherung & Sicherheit" data-fr="Stockage & Sécurité" data-ru="Хранение и безопасность">Depolama ve Güvenlik</h2>
+    </div>
+    <p data-tr="Tüm dosya işlemleri yalnızca cihazınızda gerçekleşir. Fotoğraf, video veya belgelerinizden hiçbiri sunucularımıza gönderilmez." data-en="All file processing happens exclusively on your device. None of your photos, videos or documents are sent to our servers." data-de="Alle Dateiverarbeitungen finden ausschließlich auf Ihrem Gerät statt." data-fr="Tout traitement de fichiers se fait exclusivement sur votre appareil." data-ru="Вся обработка файлов происходит исключительно на вашем устройстве.">Tüm dosya işlemleri yalnızca cihazınızda gerçekleşir. Fotoğraf, video veya belgelerinizden hiçbiri sunucularımıza gönderilmez.</p>
+    <p data-tr="Uygulama tercihleri (dil, premium durum vb.) yalnızca cihazınızdaki SharedPreferences'ta saklanır ve şifreleme koruması altındadır." data-en="App preferences (language, premium status, etc.) are stored only in device SharedPreferences, protected by Android's security model." data-de="App-Einstellungen werden nur im SharedPreferences des Geräts gespeichert." data-fr="Les préférences de l'application sont stockées uniquement dans SharedPreferences de l'appareil." data-ru="Настройки приложения хранятся только в SharedPreferences устройства.">Uygulama tercihleri yalnızca cihazınızdaki SharedPreferences'ta saklanır.</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2 data-tr="Üçüncü Taraf Hizmetler" data-en="Third-Party Services" data-de="Drittanbieterdienste" data-fr="Services Tiers" data-ru="Сторонние сервисы">Üçüncü Taraf Hizmetler</h2>
+    </div>
+    <p data-tr="Uygulama, aşağıdaki üçüncü taraf hizmetleri kullanmaktadır. Her birinin kendi gizlilik politikası geçerlidir:" data-en="The app uses the following third-party services, each with its own privacy policy:" data-de="Die App verwendet folgende Drittanbieterdienste, jeder mit eigener Datenschutzrichtlinie:" data-fr="L'application utilise les services tiers suivants, chacun ayant sa propre politique de confidentialité :" data-ru="Приложение использует следующие сторонние сервисы, каждый со своей политикой конфиденциальности:">Uygulama aşağıdaki üçüncü taraf hizmetleri kullanmaktadır:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-tr="Hizmet" data-en="Service" data-de="Dienst" data-fr="Service" data-ru="Сервис">Hizmet</th>
+            <th data-tr="Amaç" data-en="Purpose" data-de="Zweck" data-fr="Objectif" data-ru="Цель">Amaç</th>
+            <th data-tr="Politika" data-en="Policy" data-de="Richtlinie" data-fr="Politique" data-ru="Политика">Politika</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google AdMob</td>
+            <td data-tr="Reklam gösterimi" data-en="Ad serving" data-de="Werbeanzeigen" data-fr="Diffusion d'annonces" data-ru="Показ рекламы">Reklam gösterimi</td>
+            <td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com</a></td>
+          </tr>
+          <tr>
+            <td>Unity Ads</td>
+            <td data-tr="Reklam gösterimi (mediation)" data-en="Ad serving (mediation)" data-de="Werbeanzeigen (Mediation)" data-fr="Diffusion d'annonces (médiation)" data-ru="Показ рекламы (медиация)">Reklam gösterimi (mediation)</td>
+            <td><a href="https://unity.com/legal/privacy-policy" target="_blank">unity.com/legal</a></td>
+          </tr>
+          <tr>
+            <td>Google Play Billing</td>
+            <td data-tr="Abonelik ve ödeme işlemleri" data-en="Subscription & payment processing" data-de="Abonnement- und Zahlungsabwicklung" data-fr="Traitement des abonnements et paiements" data-ru="Обработка подписок и платежей">Abonelik ve ödeme işlemleri</td>
+            <td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com</a></td>
+          </tr>
+          <tr>
+            <td>Google UMP</td>
+            <td data-tr="GDPR onay yönetimi" data-en="GDPR consent management" data-de="DSGVO-Einwilligungsverwaltung" data-fr="Gestion du consentement RGPD" data-ru="Управление согласием GDPR">GDPR onay yönetimi</td>
+            <td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2 data-tr="GDPR & CCPA Haklarınız" data-en="Your GDPR & CCPA Rights" data-de="Ihre DSGVO & CCPA-Rechte" data-fr="Vos droits RGPD & CCPA" data-ru="Ваши права по GDPR и CCPA">GDPR & CCPA Haklarınız</h2>
+    </div>
+    <p data-tr="Avrupa Birliği'nde (GDPR) veya Kaliforniya'da (CCPA) bulunuyorsanız aşağıdaki haklara sahipsiniz:" data-en="If you are in the European Union (GDPR) or California (CCPA), you have the following rights:" data-de="Wenn Sie sich in der EU (DSGVO) oder in Kalifornien (CCPA) befinden, haben Sie folgende Rechte:" data-fr="Si vous êtes dans l'Union européenne (RGPD) ou en Californie (CCPA), vous disposez des droits suivants :" data-ru="Если вы находитесь в ЕС (GDPR) или Калифорнии (CCPA), у вас есть следующие права:">Avrupa Birliği veya Kaliforniya'da bulunuyorsanız aşağıdaki haklara sahipsiniz:</p>
+    <ul class="clean">
+      <li data-tr="Verilerinize erişme ve kopyasını talep etme hakkı" data-en="Right to access and request a copy of your data" data-de="Recht auf Zugang und Kopie Ihrer Daten" data-fr="Droit d'accès et de copie de vos données" data-ru="Право на доступ к вашим данным и их копию">Verilerinize erişme ve kopyasını talep etme hakkı</li>
+      <li data-tr="Yanlış verilerin düzeltilmesini talep etme hakkı" data-en="Right to rectification of incorrect data" data-de="Recht auf Berichtigung falscher Daten" data-fr="Droit à la rectification des données inexactes" data-ru="Право на исправление неточных данных">Yanlış verilerin düzeltilmesini talep etme hakkı</li>
+      <li data-tr="Verilerinizin silinmesini talep etme hakkı (unutulma hakkı)" data-en="Right to erasure of your data (right to be forgotten)" data-de="Recht auf Löschung Ihrer Daten (Vergessenheitsrecht)" data-fr="Droit à l'effacement (droit à l'oubli)" data-ru="Право на удаление ваших данных (право быть забытым)">Verilerinizin silinmesini talep etme hakkı (unutulma hakkı)</li>
+      <li data-tr="Reklam kişiselleştirmesini reddetme hakkı (uygulamadan ayarlanabilir)" data-en="Right to opt out of ad personalisation (adjustable in app settings)" data-de="Recht auf Widerspruch gegen Werbepersonalisierung" data-fr="Droit d'opposition à la personnalisation des annonces" data-ru="Право отказаться от персонализации рекламы">Reklam kişiselleştirmesini reddetme hakkı (uygulamadan ayarlanabilir)</li>
+      <li data-tr="Veri işleme onayını geri çekme hakkı" data-en="Right to withdraw consent for data processing" data-de="Recht auf Widerruf der Einwilligung zur Datenverarbeitung" data-fr="Droit de retirer votre consentement au traitement des données" data-ru="Право отозвать согласие на обработку данных">Veri işleme onayını geri çekme hakkı</li>
+    </ul>
+    <p style="margin-top:16px" data-tr="Bu haklarınızı kullanmak için Ayarlar → Gizlilik Politikası → Reklam Tercihlerini Sıfırla seçeneğini kullanabilir veya bizimle iletişime geçebilirsiniz." data-en="To exercise these rights, use Settings → Privacy Policy → Reset Ad Preferences in the app, or contact us directly." data-de="Zur Ausübung dieser Rechte verwenden Sie Einstellungen → Datenschutz → Einstellungen zurücksetzen oder kontaktieren Sie uns." data-fr="Pour exercer ces droits, utilisez Paramètres → Politique de confidentialité → Réinitialiser dans l'application, ou contactez-nous." data-ru="Для реализации этих прав используйте Настройки → Политика конфиденциальности → Сбросить настройки рекламы или свяжитесь с нами.">Bu haklarınızı kullanmak için Ayarlar → Gizlilik Politikası → Reklam Tercihlerini Sıfırla seçeneğini kullanabilirsiniz.</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2 data-tr="Abonelik ve Ödeme" data-en="Subscription & Payment" data-de="Abonnement & Zahlung" data-fr="Abonnement & Paiement" data-ru="Подписка и оплата">Abonelik ve Ödeme</h2>
+    </div>
+    <p data-tr="Premium abonelikler Google Play Store üzerinden işlenir. Ödeme bilgileriniz Google tarafından güvenli şekilde yönetilir ve bize iletilmez." data-en="Premium subscriptions are processed through Google Play Store. Your payment information is securely managed by Google and is never shared with us." data-de="Premium-Abonnements werden über den Google Play Store abgewickelt. Ihre Zahlungsinformationen werden sicher von Google verwaltet und uns nicht mitgeteilt." data-fr="Les abonnements Premium sont traités via Google Play Store. Vos informations de paiement sont gérées en toute sécurité par Google et ne nous sont jamais communiquées." data-ru="Премиум-подписки обрабатываются через Google Play Store. Ваши платёжные данные надёжно управляются Google и никогда не передаются нам.">Premium abonelikler Google Play Store üzerinden işlenir. Ödeme bilgileriniz Google tarafından güvenle yönetilir.</p>
+    <ul class="clean">
+      <li data-tr="Abonelikler dönem sonunda otomatik yenilenir" data-en="Subscriptions auto-renew at the end of each period" data-de="Abonnements verlängern sich am Ende jedes Zeitraums automatisch" data-fr="Les abonnements se renouvellent automatiquement à la fin de chaque période" data-ru="Подписки автоматически продлеваются в конце каждого периода">Abonelikler dönem sonunda otomatik yenilenir</li>
+      <li data-tr="İptal için: Google Play → Abonelikler → Photo Recovery → İptal" data-en="To cancel: Google Play → Subscriptions → Photo Recovery → Cancel" data-de="Zum Kündigen: Google Play → Abonnements → Photo Recovery → Kündigen" data-fr="Pour annuler: Google Play → Abonnements → Photo Recovery → Annuler" data-ru="Для отмены: Google Play → Подписки → Photo Recovery → Отменить">İptal için: Google Play → Abonelikler → Photo Recovery → İptal</li>
+      <li data-tr="İade politikası Google Play Store kurallarına tabidir" data-en="Refund policy is subject to Google Play Store rules" data-de="Die Rückerstattungsrichtlinie unterliegt den Google Play Store-Regeln" data-fr="La politique de remboursement est soumise aux règles du Google Play Store" data-ru="Политика возврата средств регулируется правилами Google Play Store">İade politikası Google Play Store kurallarına tabidir</li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2 data-tr="Çocukların Gizliliği" data-en="Children's Privacy" data-de="Datenschutz für Kinder" data-fr="Vie privée des enfants" data-ru="Конфиденциальность детей">Çocukların Gizliliği</h2>
+    </div>
+    <p data-tr="Photo Recovery, 13 yaşın altındaki çocuklara yönelik değildir. 13 yaşın altındaki bir çocuğun kişisel verilerini kasıtlı olarak toplamamaktayız. Bu tür verilerin toplandığını fark edersek derhal sileriz." data-en="Photo Recovery is not directed at children under 13. We do not knowingly collect personal data from children under 13. If we discover such data has been collected, we will delete it immediately." data-de="Photo Recovery richtet sich nicht an Kinder unter 13 Jahren. Wir erheben wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren." data-fr="Photo Recovery ne s'adresse pas aux enfants de moins de 13 ans. Nous ne collectons pas sciemment de données personnelles auprès d'enfants de moins de 13 ans." data-ru="Photo Recovery не предназначено для детей до 13 лет. Мы сознательно не собираем личные данные детей до 13 лет.">Photo Recovery, 13 yaşın altındaki çocuklara yönelik değildir ve bu yaş grubundan veri toplamayız.</p>
+  </div>
+
+  <!-- 8 / Contact -->
+  <div class="contact-box" id="s8">
+    <h3 data-tr="Sorularınız mı var?" data-en="Have questions?" data-de="Haben Sie Fragen?" data-fr="Des questions ?" data-ru="Есть вопросы?">Sorularınız mı var?</h3>
+    <p data-tr="Gizlilik politikamız hakkında herhangi bir sorunuz için bizimle iletişime geçin." data-en="Contact us for any questions about our privacy policy." data-de="Kontaktieren Sie uns bei Fragen zu unserer Datenschutzrichtlinie." data-fr="Contactez-nous pour toute question concernant notre politique de confidentialité." data-ru="Свяжитесь с нами по любым вопросам о нашей политике конфиденциальности.">Gizlilik politikamız hakkında herhangi bir sorunuz için bizimle iletişime geçin.</p>
+    <a href="mailto:support@photorecovery.app" class="contact-btn">support@photorecovery.app</a>
+  </div>
+
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val) el.innerHTML = val;
+  });
+  document.documentElement.lang = lang === 'tr' ? 'tr' : lang === 'de' ? 'de' : lang === 'fr' ? 'fr' : lang === 'ru' ? 'ru' : 'en';
+}
+</script>
+
+</body>
+</html>
